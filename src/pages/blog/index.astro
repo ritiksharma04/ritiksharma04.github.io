@@ -24,7 +24,7 @@ const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort(
 			.post-card h2 { font-size: 1.35rem; margin: .25rem 0; }
 			.post-card h2 a { text-decoration: none; }
 			.post-card p { margin: .4rem 0; }
-			.post-meta, .tags { color: rgb(var(--gray)); font-size: .9rem; }
+			.post-meta, .tags { color: var(--text-muted); font-size: .9rem; }
 			.tags { display: flex; gap: .75rem; flex-wrap: wrap; margin-top: .75rem; }
 			#search { margin: 1rem 0 2rem; }
 			@media (max-width: 720px) { .post-card { padding: 1rem; } }

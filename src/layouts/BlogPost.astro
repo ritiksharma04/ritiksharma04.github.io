@@ -44,26 +44,24 @@ const articleJsonLd = {
 				box-shadow: var(--box-shadow);
 			}
 			.prose {
-				width: 720px;
-				max-width: calc(100% - 2em);
+				width: min(720px, 100%);
 				margin: auto;
-				padding: 1em;
 				color: var(--text-secondary);
 			}
-			.post-breadcrumb { margin: 0 0 1.5rem; }
+			.post-breadcrumb { margin: 0 0 1.25rem; }
 			.post-meta, .tag-list, .related-list { display: flex; flex-wrap: wrap; gap: .65rem; align-items: center; }
 			.tag-list { list-style: none; padding: 0; margin: .75rem 0 0; }
-			.tag-list a, .category { font-size: .85rem; }
-			.post-toc { border-left: 3px solid var(--accent-border); margin: 2rem 0; padding: .5rem 1rem; background: var(--bg-card); }
+			.tag-list a, .category { font-family: var(--font-mono); font-size: .8rem; }
+			.post-toc { border-left: 2px solid var(--accent-border); margin: 2rem 0; padding: .5rem 1rem; background: var(--bg-card); }
 			.post-toc ul { margin: .5rem 0 0; padding-left: 1.25rem; }
 			.post-toc li { margin: .25rem 0; }
-			.related { border-top: 1px solid rgb(var(--gray-light)); margin-top: 3rem; padding-top: 1.5rem; }
+			.related { border-top: 1px solid var(--border); margin-top: 3rem; padding-top: 1.5rem; }
 			.related-list { list-style: none; padding: 0; }
 			.title {
-				margin-bottom: 1em;
-				padding: 1em 0;
-				text-align: center;
-				line-height: 1;
+				margin-bottom: 1.75rem;
+				padding-bottom: 1.25rem;
+				border-bottom: 1px solid var(--border);
+				line-height: 1.2;
 			}
 			.title h1 {
 				margin: 0 0 0.5em 0;
@@ -86,7 +84,7 @@ const articleJsonLd = {
 					{heroImage && <Image width={1020} height={510} src={heroImage} alt="" />}
 				</div>
 				<div class="prose">
-					<nav class="post-breadcrumb" aria-label="Breadcrumb"><a class="back-to-blog" href="/blog/">← Back to all posts</a></nav>
+					<nav class="post-breadcrumb" aria-label="Breadcrumb"><a class="back-to-blog" href="/blog/" aria-label="Back to all posts">←</a></nav>
 					<div class="title">
 						<div class="date">
 							<div class="post-meta"><span class="category">{category}</span><span><FormattedDate date={pubDate} /></span><span>{readingMinutes} min read</span></div>
@@ -98,7 +96,6 @@ const articleJsonLd = {
 						</div>
 						<h1 class="post-title">{title}</h1>
 						{tags.length > 0 && <ul class="tag-list" aria-label="Tags">{tags.map((tag) => <li><a href={`/blog/tags/${slugifyTag(tag)}/`}>#{tag}</a></li>)}</ul>}
-						<hr />
 					</div>
 					{headings.length > 1 && <nav class="post-toc" aria-label="Table of contents"><strong>On this page</strong><ul>{headings.filter((heading) => heading.depth <= 3).map((heading) => <li><a href={`#${heading.slug}`}>{heading.text}</a></li>)}</ul></nav>}
 					<div data-pagefind-body><slot /></div>

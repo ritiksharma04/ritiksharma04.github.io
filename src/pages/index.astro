@@ -5,12 +5,13 @@ import skillsData from '../data/skills.json';
 import projects from '../data/projects.json';
 import experience from '../data/experience.json';
 import education from '../data/education.json';
+import BaseHead from '../components/BaseHead.astro';
+import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
 
 const pageTitle = 'Ritik Sharma | Python Backend Developer';
 const pageDescription = 'Python backend developer in Bengaluru building APIs and microservices with FastAPI, PostgreSQL, Docker and Azure, while exploring LLMs, RAG and AI agents.';
 const canonicalURL = new URL('/', Astro.site);
-const socialImage = new URL('/images/my/circular.png', Astro.site);
 const personSchema = {
   '@context': 'https://schema.org',
   '@type': 'Person',
@@ -29,40 +30,16 @@ const personSchema = {
 };
 
 const portfolioData = {
-  personal: { ...profile, ...socialLinks },
-  skillCategories: skillsData.skillCategories,
   skills: skillsData.skills,
   projects,
-  experience,
-  education,
 };
 ---
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content={pageDescription}>
-  <meta name="author" content="Ritik Sharma">
-  <link rel="canonical" href={canonicalURL}>
-  <meta property="og:type" content="website">
-  <meta property="og:url" content={canonicalURL}>
-  <meta property="og:title" content={pageTitle}>
-  <meta property="og:description" content={pageDescription}>
-  <meta property="og:image" content={socialImage}>
-  <meta property="og:image:alt" content="Portrait of Ritik Sharma">
-  <meta property="og:site_name" content="Ritik Sharma">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:url" content={canonicalURL}>
-  <meta name="twitter:title" content={pageTitle}>
-  <meta name="twitter:description" content={pageDescription}>
-  <meta name="twitter:image" content={socialImage}>
-
-  <title>{pageTitle}</title>
-
+  <BaseHead title={pageTitle} description={pageDescription} />
   <link rel="stylesheet" href="/style.css">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='12' fill='%23ffffff'/><text x='50' y='65' font-family='Inter, sans-serif' font-size='45' font-weight='700' fill='%23000000' text-anchor='middle'>RS</text></svg>">
-<script type="application/ld+json" set:html={JSON.stringify(personSchema)}></script>
+  <script type="application/ld+json" set:html={JSON.stringify(personSchema)}></script>
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -184,16 +161,16 @@ const portfolioData = {
 
       <div class="skills-container" id="skillsContainer">
                 <div class="skill-tabs" aria-label="Skill categories">
-          {portfolioData.skillCategories.map((category, index) => (
+          {skillsData.skillCategories.map((category, index) => (
             <button type="button" class:list={["skill-tab", index === 0 && "active"]} aria-pressed={String(index === 0)} data-category={category}>
               {category}
             </button>
           ))}
         </div>
         <div class="skill-grids">
-          {portfolioData.skillCategories.map((category, index) => (
+          {skillsData.skillCategories.map((category, index) => (
             <div class:list={["skill-category-grid", index === 0 && "active"]} data-category={category}>
-              {portfolioData.skills.filter((skill) => skill.category === category).map((skill) => (
+              {skillsData.skills.filter((skill) => skill.category === category).map((skill) => (
                 <button type="button" class="skill-card" aria-haspopup="dialog" onclick={"openSkillModal('" + skill.id + "')"}>
                   <img src={skill.icon} alt="" class="skill-icon" loading="lazy">
                   <span class="skill-name">{skill.name}</span>
@@ -306,12 +283,7 @@ const portfolioData = {
   </section>
   </main>
 
-  <!-- Footer -->
-  <footer>
-    <div class="footer-content">
-      <p class="footer-text">&copy; <span id="currentYear">{new Date().getFullYear()}</span> Ritik Sharma. All rights reserved.</p>
-    </div>
-  </footer>
+  <Footer />
 
   <!-- Skill Modal -->
   <div class="modal-overlay" id="skillModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-hidden="true">
