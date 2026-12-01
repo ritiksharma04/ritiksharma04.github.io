@@ -1,35 +1,27 @@
 [
   {
     "id": "nextgen",
-    "company": "NextGen Archs India Pvt. Ltd",
-    "role": "Software Developer Intern",
-    "period": "Sep 2025 - Present",
+    "company": "NextGen Archs (Hapie.ai)",
+    "role": "Software Developer, Agentic AI Platform",
+    "period": "Sep 2025 – Present",
     "highlights": [
-      "Developing REST APIs using FastAPI for backend services",
-      "Built reusable Category Management System across 3+ microservices",
-      "Implemented JWT authentication with PostgreSQL and Redis"
+      "Cut LLM token cost by 80% across delivery phases by routing each phase of a multi-model agentic workflow to the right model.",
+      "Delivered 2000+ artifacts (requirements, designs, code, tests) across enterprise agentic AI projects using LangGraph agent teams.",
+      "Architected LangGraph multi-agent pipelines (RAG query, classification, ingestion, template generation, transcription) across a 60+ microservice Azure platform.",
+      "Built LLM output validation and LangSmith / Azure Log Analytics observability to verify artifacts and trace production failures.",
+      "Contributed to contextual testing and validation that raised AI output accuracy from 20% to 93%.",
+      "Secured the platform with Azure Key Vault, Keycloak, OAuth 2.0, JWT, and RBAC."
     ]
   },
   {
     "id": "hulkhire",
     "company": "HulkHire Tech",
     "role": "Java Developer Intern",
-    "period": "Feb 2025 - Mar 2025",
+    "period": "Feb 2025 – Mar 2025",
     "highlights": [
-      "Integrated Stripe payment gateway with Spring Boot",
-      "Optimized REST APIs by 30% response time",
-      "Worked in Agile development environment"
-    ]
-  },
-  {
-    "id": "ssdn",
-    "company": "SSDN Technologies",
-    "role": "Python Trainee",
-    "period": "2024",
-    "highlights": [
-      "Developed automated email sender system",
-      "Performed code reviews and quality checks",
-      "Completed Advanced Python Training"
+      "Built a Stripe payment system in Java / Spring Boot with secure REST endpoints to automate backend payment workflows end to end.",
+      "Implemented asynchronous webhook listeners for Stripe payment events so backend state and failure alerts update in real time.",
+      "Shipped to testing and deployment within Agile/Scrum sprints."
     ]
   }
 ]

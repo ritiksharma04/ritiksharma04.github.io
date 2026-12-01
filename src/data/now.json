@@ -1,5 +1,7 @@
 {
   "currentlyExploring": [
-    "Understanding how LLMs work, starting with building one from scratch"
+    "Multi-agent orchestration & LangGraph checkpointing",
+    "LLM evaluation, output validation & token-cost optimization",
+    "Production RAG & observability on Azure"
   ]
 }

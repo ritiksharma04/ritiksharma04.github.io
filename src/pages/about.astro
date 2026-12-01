@@ -6,23 +6,22 @@ import now from '../data/now.json';
 
 <PortfolioLayout
 	title="About | Ritik Sharma"
-	description="A little about Ritik Sharma: Python backend engineer, reader, foreign-film fan, teammate, and student of how LLMs work."
+	description="About Ritik Sharma: AI Engineer in Bengaluru building multi-agent LLM systems, RAG pipelines, and Python backends."
 >
 	<header class="page-intro">
 		<p class="eyebrow">About</p>
 		<h1>Ritik Sharma</h1>
-		<p>Python backend developer in {profile.location}. I build APIs and backend services, and I’m currently learning how LLMs work under the hood.</p>
+		<p>AI Engineer in {profile.location}. I build multi-agent LLM workflows, RAG pipelines, and Python backend services on Azure.</p>
 	</header>
 
 	<div class="about-columns">
 		<div class="about-prose">
-			<p>At work, I build APIs and backend services with Python. I enjoy working with a team when we have a clear plan, can share context, and move through the work together.</p>
-			<p>Lately, I’ve been trying to build a language model from scratch. I’ve only just started, and that’s the point: I want to understand the inner workings instead of treating the model as a black box. I’m writing about the questions and discoveries as I go.</p>
+			<p>At Hapie.ai (NextGen Archs), I build and orchestrate LangGraph multi-agent pipelines across a 60+ microservice platform—covering RAG, ingestion, classification, template generation, and transcription, with LangSmith and Azure Log Analytics observability.</p>
+			<p>A big part of my work is making AI systems reliable and cost-effective in production: routing delivery phases to the right model to cut token costs by 80%, and building validation and contextual testing that lifted output accuracy from 20% to 93%.</p>
 			<p>Away from code, I enjoy books and foreign films.</p>
-			<p>This site is where I keep both sides: the systems I’ve worked on and the things I’m still figuring out.</p>
 		</div>
 		<aside class="about-aside" aria-labelledby="current-heading">
-			<h2 id="current-heading">On my desk lately</h2>
+			<h2 id="current-heading">Focus</h2>
 			<ul>
 				{now.currentlyExploring.map((item) => <li>{item}</li>)}
 				<li>Books and foreign films</li>

@@ -1,16 +1,15 @@
 {
   "name": "Ritik Sharma",
   "roles": [
-    "Python Developer",
-    "Data Engineer",
-    "Backend Developer",
-    "Software Engineer"
+    "AI Engineer",
+    "GenAI & LLM Integration",
+    "Python Backend Developer"
   ],
-  "tagline": "Building efficient solutions through clean code and robust architecture",
+  "tagline": "Building multi-agent AI workflows, RAG pipelines, and scalable Python backends on Azure.",
   "email": "ritikmgmt@gmail.com",
   "resume": "/resume.pdf",
   "location": "Bengaluru, India",
-  "professionalExperience": "~1 year",
+  "professionalExperience": "1+ year",
   "interests": [
     "Foreign films",
     "Books"
