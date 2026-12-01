@@ -11,8 +11,8 @@ const publishedProjects = projects.filter((project) => project.published !== fal
 >
 	<header class="page-intro">
 		<p class="eyebrow">Projects</p>
-		<h1>Work, with the details behind it.</h1>
-		<p>A few projects I’ve built or am exploring. Each page explains what the code does and what can be verified from the project itself.</p>
+		<h1>Selected work</h1>
+		<p>Backend systems, data pipelines, and side projects with architecture notes.</p>
 	</header>
 	<section class="project-grid project-index" aria-label="Selected projects">
 		{publishedProjects.map((project) => (
@@ -26,9 +26,3 @@ const publishedProjects = projects.filter((project) => project.published !== fal
 		))}
 	</section>
 </PortfolioLayout>
-
-<style>
-	.project-index { padding-bottom: 6rem; }
-	.project-index h2 { margin: .2rem 0 .5rem; font: 500 1.65rem var(--serif); }
-	.project-index .text-link { display: inline-block; margin-top: 1.2rem; }
-</style>

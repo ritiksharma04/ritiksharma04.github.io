@@ -25,7 +25,7 @@ const { tag, posts } = Astro.props;
 		<main class="site-main">
 			<h1 class="tag-heading">Posts tagged #{tag}</h1>
 			<ul class="tag-posts">{posts.map((post) => <li><a href={`/blog/${post.id}/`}>{post.data.title}</a><p>{post.data.description}</p></li>)}</ul>
-			<p><a class="back-to-blog" href="/blog/">← All posts</a></p>
+			<p><a class="back-to-blog" href="/blog/" aria-label="Back to all posts">←</a></p>
 		</main>
 		<Footer />
 	</body>
