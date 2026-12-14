@@ -1,72 +1,44 @@
 {
   "groups": [
     {
-      "label": "GenAI & LLMs",
+      "label": "GenAI & Agentic AI",
       "items": [
         { "name": "Python", "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" },
+        { "name": "LangGraph", "icon": "https://cdn.simpleicons.org/langgraph", "invertDark": true },
+        { "name": "LangChain", "icon": "https://cdn.simpleicons.org/langchain", "invertDark": true },
         { "name": "OpenAI GPT", "icon": "https://cdn.simpleicons.org/openai", "invertDark": true },
         { "name": "Anthropic Claude", "icon": "https://cdn.simpleicons.org/anthropic", "invertDark": true },
         { "name": "RAG" },
-        { "name": "Prompt Engineering" },
-        { "name": "Vector Databases" },
-        { "name": "Embeddings" },
-        { "name": "LLM Architecture" },
-        { "name": "Token & Rate-Limit Management" },
-        { "name": "Model Fallback" }
+        { "name": "LangSmith" }
       ]
     },
     {
-      "label": "Agentic AI",
-      "items": [
-        { "name": "LangGraph (StateGraph, Checkpointing)", "icon": "https://cdn.simpleicons.org/langgraph", "invertDark": true },
-        { "name": "LangChain", "icon": "https://cdn.simpleicons.org/langchain", "invertDark": true },
-        { "name": "AI Agents" },
-        { "name": "Multi-Agent Orchestration" },
-        { "name": "Tool Calling" }
-      ]
-    },
-    {
-      "label": "Observability & Eval",
-      "items": [
-        { "name": "LangSmith (Tracing, Evaluation)" },
-        { "name": "LLM Output Validation" },
-        { "name": "Azure Log Analytics", "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/azure/azure-original.svg" },
-        { "name": "Root-Cause Analysis" }
-      ]
-    },
-    {
-      "label": "Backend",
+      "label": "Backend & Data",
       "items": [
         { "name": "FastAPI", "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/fastapi/fastapi-original.svg" },
         { "name": "REST APIs", "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/openapi/openapi-original.svg" },
-        { "name": "Microservices" },
         { "name": "PostgreSQL", "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg" },
         { "name": "SQLAlchemy", "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/sqlalchemy/sqlalchemy-original.svg", "invertDark": true },
         { "name": "Spring Boot", "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/spring/spring-original.svg" }
       ]
     },
     {
-      "label": "Cloud & Security",
+      "label": "Cloud & Testing",
       "items": [
-        { "name": "Azure Container Apps", "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/azure/azure-original.svg" },
-        { "name": "Azure Key Vault", "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/azure/azure-original.svg" },
+        { "name": "Azure", "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/azure/azure-original.svg" },
         { "name": "Docker", "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg" },
         { "name": "Git", "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg" },
-        { "name": "CI/CD" },
+        { "name": "Pytest", "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/pytest/pytest-original.svg" },
+        { "name": "CI/CD" }
+      ]
+    },
+    {
+      "label": "Auth & Security",
+      "items": [
         { "name": "Keycloak", "icon": "https://cdn.simpleicons.org/keycloak" },
         { "name": "OAuth 2.0", "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/oauth/oauth-original.svg" },
         { "name": "JWT", "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/json/json-original.svg", "invertDark": true },
         { "name": "RBAC" }
-      ]
-    },
-    {
-      "label": "Methods",
-      "items": [
-        { "name": "SDLC" },
-        { "name": "HLD / LLD" },
-        { "name": "POC-to-Production" },
-        { "name": "Security-Focused Code Review" },
-        { "name": "Agile / Scrum" }
       ]
     }
   ]

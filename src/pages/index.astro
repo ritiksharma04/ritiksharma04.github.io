@@ -9,14 +9,14 @@ import BaseHead from '../components/BaseHead.astro';
 import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
 
-const pageTitle = 'Ritik Sharma | AI Engineer';
-const pageDescription = 'AI Engineer in Bengaluru building LangGraph multi-agent pipelines, RAG systems, and Python backends on Azure.';
+const pageTitle = 'Ritik Sharma | Backend & Agentic AI Engineer';
+const pageDescription = 'Backend & Agentic AI Engineer building FastAPI microservices, LangGraph multi-agent pipelines, and RAG systems on PostgreSQL and Azure.';
 const canonicalURL = new URL('/', Astro.site);
 const personSchema = {
   '@context': 'https://schema.org',
   '@type': 'Person',
   name: profile.name,
-  jobTitle: 'AI Engineer',
+  jobTitle: 'Backend & Agentic AI Engineer',
   url: canonicalURL.href,
   address: {
     '@type': 'PostalAddress',
@@ -46,9 +46,9 @@ const personSchema = {
     <div class="container">
       <div class="hero-content">
         <div class="hero-intro">
-          <p class="hero-eyebrow">{profile.location}</p>
+          <p class="hero-eyebrow">{profile.professionalExperience} experience</p>
           <h1 id="nameOutput">{profile.name}</h1>
-          <p class="hero-role" id="roleTyping">AI Engineer · GenAI, LLM Integration & Python</p>
+          <p class="hero-role" id="roleTyping">Backend & Agentic AI Engineer</p>
           <p class="hero-tagline" id="taglineOutput">{profile.tagline}</p>
         </div>
 
@@ -193,28 +193,19 @@ const personSchema = {
       </div>
 
       <div class="projects-grid" id="projectsGrid">
-                {projects.filter((project) => project.published !== false).map((project) => (
+        {projects.filter((project) => project.published !== false).map((project) => (
           <article class="project-card" data-project-id={project.id}>
-            <div class="project-preview">
-              {project.image ? (
-                <img src={'/' + project.image} alt={project.name + ' preview'} loading="lazy">
-              ) : (
-                <div class="project-preview-placeholder" aria-hidden="true">{project.emoji || 'Python'}</div>
-              )}
-            </div>
             <div class="project-content">
+              <p class="project-kicker">{project.status || 'Project'}</p>
               <h3 class="project-title">{project.name}</h3>
               <p class="project-description">{project.description}</p>
-              <ul class="project-highlights">
-                {project.highlights.map((highlight) => <li>{highlight}</li>)}
-              </ul>
               <div class="project-tech">
                 {project.tech.map((technology) => <span class="tech-tag">{technology}</span>)}
               </div>
               <div class="project-links">
-                <a href={'/projects/' + project.id + '/'} class="btn btn-secondary">Project Notes</a>
-                {project.github && <a href={project.github} target="_blank" rel="noopener noreferrer" class="btn btn-secondary">View Code</a>}
-                {project.live && <a href={project.live} target="_blank" rel="noopener noreferrer" class="btn btn-primary">Live Demo</a>}
+                <a href={'/projects/' + project.id + '/'} class="project-link">Project notes →</a>
+                {project.live && <a href={project.live} target="_blank" rel="noopener noreferrer" class="project-link">Live demo ↗</a>}
+                {project.github && <a href={project.github} target="_blank" rel="noopener noreferrer" class="project-link">GitHub ↗</a>}
               </div>
             </div>
           </article>

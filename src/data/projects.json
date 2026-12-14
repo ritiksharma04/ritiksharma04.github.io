@@ -1,5 +1,39 @@
 [
   {
+    "id": "job-match-analyzer",
+    "name": "Job-Match & Document Analyzer",
+    "description": "FastAPI and Gemini-powered app that scores resume-to-JD match, extracts skill gaps, generates interview questions, and supports grounded RAG Q&A.",
+    "status": "Built",
+    "image": null,
+    "highlights": [
+      "Structured LLM outputs via Pydantic schemas (match score, skill gaps, interview questions)",
+      "PDF/text ingestion with PyMuPDF and chunked RAG Q&A over stored resumes",
+      "Answer evaluation endpoint, SQLite persistence, Streamlit UI, and pytest API tests"
+    ],
+    "tech": ["Python", "FastAPI", "Google GenAI", "RAG", "SQLite", "Streamlit", "Pytest"],
+    "github": "https://github.com/ritiksharma04/job-match-analyzer",
+    "live": "https://job-match-analyzer-calw.onrender.com/",
+    "published": true,
+    "details": {
+      "context": "Analyzes how well a resume (PDF or plain text) matches a job description using a FastAPI backend, Google Gemini, semantic embeddings RAG, SQLite persistence, and a Linear-themed Streamlit UI.",
+      "architecture": [
+        {"label": "Analyze & persist", "steps": ["Streamlit UI", "POST /api/analyze", "PyMuPDF text extraction", "Gemini structured JSON", "SQLite storage"]},
+        {"label": "Grounded RAG Q&A", "steps": ["POST /api/ask", "Load resume chunks", "Gemini embeddings retrieval", "Grounded answer"]}
+      ],
+      "dataModel": [
+        "analyses table in SQLite stores id, resume_text, job_description, result_json, and created_at.",
+        "Pydantic models enforce structured LLM outputs (0–100 match_score, matching_skills, missing_skills, and 3 interview_questions)."
+      ],
+      "apiDesign": [
+        "POST /api/analyze accepts a PDF or text resume + job description and returns a persisted AnalyzeResponse.",
+        "POST /api/ask answers follow-up questions grounded in retrieved resume chunks (returns grounded flag and sources_used).",
+        "POST /api/evaluate-answer scores a user's practice answer (0–100) with feedback and an ideal answer.",
+        "GET /api/history returns past analyses; GET /health reports service status."
+      ],
+      "implementationNotes": "Includes automated API tests in tests/test_api.py using pytest and httpx, plus a start.sh script for Render deployment."
+    }
+  },
+  {
     "id": "emotion-player",
     "name": "Emotion-Based Music Player",
     "description": "An emotion-aware music player that detects facial emotion from a live OpenCV camera feed and uses an LLM-powered agent to select and discover matching tracks.",
@@ -13,7 +47,7 @@
     "tech": ["Python", "OpenCV", "LLM", "Agentic AI"],
     "github": null,
     "live": null,
-    "published": true,
+    "published": false,
     "details": {
       "context": "Built an emotion-aware music player that captures a live camera feed with OpenCV, detects the user's facial emotion, and uses an LLM-powered agent to interpret it and choose music that matches the mood.",
       "implementationNotes": "Started with a predefined library of 20 songs mapped to 5 emotions, then extended the agent to discover and play new songs on demand, replacing the fixed set with an open-ended catalog of recommendations."
@@ -32,7 +66,7 @@
     ],
     "tech": ["Python", "Flask", "SQLAlchemy", "PostgreSQL", "JWT"],
     "github": "https://github.com/ritiksharma04/MoodShare",
-    "live": "https://cryinghero.pythonanywhere.com/",
+    "live": null,
     "published": true,
     "details": {
       "context": "MoodShare lets people share short posts, follow other users, and see a personalized feed. Posts are limited to 140 characters in the current API.",

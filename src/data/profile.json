@@ -1,11 +1,11 @@
 {
   "name": "Ritik Sharma",
   "roles": [
-    "AI Engineer",
-    "GenAI & LLM Integration",
-    "Python Backend Developer"
+    "Backend & Agentic AI Engineer",
+    "Python / FastAPI",
+    "LangGraph & RAG"
   ],
-  "tagline": "Building multi-agent AI workflows, RAG pipelines, and scalable Python backends on Azure.",
+  "tagline": "Building production FastAPI microservices, LangGraph multi-agent workflows, and RAG pipelines on PostgreSQL and Azure.",
   "email": "ritikmgmt@gmail.com",
   "resume": "/resume.pdf",
   "location": "Bengaluru, India",

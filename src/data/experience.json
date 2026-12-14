@@ -5,12 +5,10 @@
     "role": "Software Developer, Agentic AI Platform",
     "period": "Sep 2025 – Present",
     "highlights": [
-      "Cut LLM token cost by 80% across delivery phases by routing each phase of a multi-model agentic workflow to the right model.",
-      "Delivered 2000+ artifacts (requirements, designs, code, tests) across enterprise agentic AI projects using LangGraph agent teams.",
-      "Architected LangGraph multi-agent pipelines (RAG query, classification, ingestion, template generation, transcription) across a 60+ microservice Azure platform.",
-      "Built LLM output validation and LangSmith / Azure Log Analytics observability to verify artifacts and trace production failures.",
-      "Contributed to contextual testing and validation that raised AI output accuracy from 20% to 93%.",
-      "Secured the platform with Azure Key Vault, Keycloak, OAuth 2.0, JWT, and RBAC."
+      "Helped enterprises deliver software ~5x faster (5 enterprise projects in ~1 month instead of ~5) by building and orchestrating LangGraph multi-agent pipelines (RAG, ingestion, classification, template generation, transcription).",
+      "Cut LLM token costs by 80% across delivery phases by routing each phase of a multi-model agentic workflow to the right model.",
+      "Raised AI output accuracy from 20% to 93% through contextual testing, structured output validation, and LangSmith / Azure Log Analytics root-cause tracing.",
+      "Built and secured backend workflows across an Azure microservices platform using Azure Key Vault, Keycloak, OAuth 2.0, JWT, and RBAC."
     ]
   },
   {
@@ -19,9 +17,8 @@
     "role": "Java Developer Intern",
     "period": "Feb 2025 – Mar 2025",
     "highlights": [
-      "Built a Stripe payment system in Java / Spring Boot with secure REST endpoints to automate backend payment workflows end to end.",
-      "Implemented asynchronous webhook listeners for Stripe payment events so backend state and failure alerts update in real time.",
-      "Shipped to testing and deployment within Agile/Scrum sprints."
+      "Automated backend payment workflows end to end by building a Stripe payment integration with secure REST endpoints in Java / Spring Boot.",
+      "Eliminated manual payment status checks by implementing asynchronous Stripe webhook listeners for real-time payment state updates and failure alerts."
     ]
   }
 ]
