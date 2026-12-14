@@ -8,16 +8,15 @@ const posts = (await getCollection('blog', ({ data }) => !data.draft))
 	.slice(0, 3);
 ---
 
-<PortfolioLayout title="Now | Ritik Sharma" description="What I am learning and writing about right now.">
+<PortfolioLayout title="Now | Ritik Sharma" description="What I am building and exploring right now.">
 	<header class="page-intro">
 		<p class="eyebrow">Now</p>
 		<h1>What I’m working on</h1>
-		<p>A short note on what I’m currently learning and building.</p>
+		<p>Current focus areas across agentic AI, LLM reliability, and backend engineering.</p>
 	</header>
 	<section aria-labelledby="learning-heading">
-		<h2 id="learning-heading">Currently exploring</h2>
+		<h2 id="learning-heading">Current focus</h2>
 		<ul>{now.currentlyExploring.map((item) => <li>{item}</li>)}</ul>
-		<p>I’ve only just started, so I’m using the blog to keep a record of the questions and ideas I’m working through.</p>
 	</section>
 	<section aria-labelledby="recent-heading">
 		<h2 id="recent-heading">Recent notes</h2>

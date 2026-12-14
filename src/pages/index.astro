@@ -9,14 +9,14 @@ import BaseHead from '../components/BaseHead.astro';
 import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
 
-const pageTitle = 'Ritik Sharma | Python Backend Developer';
-const pageDescription = 'Python backend developer in Bengaluru building APIs and microservices with FastAPI, PostgreSQL, Docker and Azure, while exploring LLMs, RAG and AI agents.';
+const pageTitle = 'Ritik Sharma | AI Engineer';
+const pageDescription = 'AI Engineer in Bengaluru building LangGraph multi-agent pipelines, RAG systems, and Python backends on Azure.';
 const canonicalURL = new URL('/', Astro.site);
 const personSchema = {
   '@context': 'https://schema.org',
   '@type': 'Person',
   name: profile.name,
-  jobTitle: 'Python Backend Developer',
+  jobTitle: 'AI Engineer',
   url: canonicalURL.href,
   address: {
     '@type': 'PostalAddress',
@@ -27,11 +27,6 @@ const personSchema = {
     'https://github.com/' + socialLinks.github,
     'https://linkedin.com/in/' + socialLinks.linkedin,
   ],
-};
-
-const portfolioData = {
-  skills: skillsData.skills,
-  projects,
 };
 ---
 <!DOCTYPE html>
@@ -53,8 +48,8 @@ const portfolioData = {
         <div class="hero-intro">
           <p class="hero-eyebrow">{profile.location}</p>
           <h1 id="nameOutput">{profile.name}</h1>
-          <p class="hero-role" id="roleTyping">Python Backend Developer</p>
-          <p class="hero-tagline" id="taglineOutput">I build Python backends and am learning how LLMs work from the inside.</p>
+          <p class="hero-role" id="roleTyping">AI Engineer · GenAI, LLM Integration & Python</p>
+          <p class="hero-tagline" id="taglineOutput">{profile.tagline}</p>
         </div>
 
         <div class="hero-buttons">
@@ -77,33 +72,33 @@ const portfolioData = {
       <div class="tech-track">
         <span class="tech-item">Python</span>
         <span class="tech-dot"></span>
+        <span class="tech-item">LangGraph</span>
+        <span class="tech-dot"></span>
+        <span class="tech-item">RAG</span>
+        <span class="tech-dot"></span>
+        <span class="tech-item">OpenAI / Claude</span>
+        <span class="tech-dot"></span>
+        <span class="tech-item">LangSmith</span>
+        <span class="tech-dot"></span>
         <span class="tech-item">FastAPI</span>
         <span class="tech-dot"></span>
-        <span class="tech-item">Django</span>
-        <span class="tech-dot"></span>
-        <span class="tech-item">PostgreSQL</span>
-        <span class="tech-dot"></span>
-        <span class="tech-item">REST APIs</span>
-        <span class="tech-dot"></span>
-        <span class="tech-item">Redis</span>
-        <span class="tech-dot"></span>
-        <span class="tech-item">Git</span>
+        <span class="tech-item">Azure</span>
         <span class="tech-dot"></span>
         <span class="tech-item">Docker</span>
         <span class="tech-dot"></span>
         <span class="tech-item">Python</span>
         <span class="tech-dot"></span>
+        <span class="tech-item">LangGraph</span>
+        <span class="tech-dot"></span>
+        <span class="tech-item">RAG</span>
+        <span class="tech-dot"></span>
+        <span class="tech-item">OpenAI / Claude</span>
+        <span class="tech-dot"></span>
+        <span class="tech-item">LangSmith</span>
+        <span class="tech-dot"></span>
         <span class="tech-item">FastAPI</span>
         <span class="tech-dot"></span>
-        <span class="tech-item">Django</span>
-        <span class="tech-dot"></span>
-        <span class="tech-item">PostgreSQL</span>
-        <span class="tech-dot"></span>
-        <span class="tech-item">REST APIs</span>
-        <span class="tech-dot"></span>
-        <span class="tech-item">Redis</span>
-        <span class="tech-dot"></span>
-        <span class="tech-item">Git</span>
+        <span class="tech-item">Azure</span>
         <span class="tech-dot"></span>
         <span class="tech-item">Docker</span>
         <span class="tech-dot"></span>
@@ -153,33 +148,38 @@ const portfolioData = {
   <section id="skills" class="fade-in">
     <div class="container">
       <div class="section-header">
-        <span class="section-label">What I Work With</span>
+        <span class="section-label">Stack</span>
         <h2 class="section-title">Skills & Technologies</h2>
-        <p>Click on any skill to see where and how I've used it</p>
       </div>
 
-
-      <div class="skills-container" id="skillsContainer">
-                <div class="skill-tabs" aria-label="Skill categories">
-          {skillsData.skillCategories.map((category, index) => (
-            <button type="button" class:list={["skill-tab", index === 0 && "active"]} aria-pressed={String(index === 0)} data-category={category}>
-              {category}
-            </button>
-          ))}
-        </div>
-        <div class="skill-grids">
-          {skillsData.skillCategories.map((category, index) => (
-            <div class:list={["skill-category-grid", index === 0 && "active"]} data-category={category}>
-              {skillsData.skills.filter((skill) => skill.category === category).map((skill) => (
-                <button type="button" class="skill-card" aria-haspopup="dialog" onclick={"openSkillModal('" + skill.id + "')"}>
-                  <img src={skill.icon} alt="" class="skill-icon" loading="lazy">
-                  <span class="skill-name">{skill.name}</span>
-                  <span class="skill-level">{skill.level}</span>
-                </button>
+      <div class="skill-groups">
+        {skillsData.groups.map((group) => (
+          <div class="skill-group">
+            <h3 class="skill-group-label">{group.label}</h3>
+            <div class="skill-group-tags">
+              {group.items.map((item) => (
+                <span class="skill-pill">
+                  {item.icon ? (
+                    <img
+                      src={item.icon}
+                      alt=""
+                      width="16"
+                      height="16"
+                      loading="lazy"
+                      class:list={["skill-pill-icon", item.invertDark && "invert-dark"]}
+                      onerror="this.style.display='none'"
+                    />
+                  ) : (
+                    <svg class="skill-pill-icon skill-pill-dot" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                      <circle cx="8" cy="8" r="2.5" fill="currentColor" />
+                    </svg>
+                  )}
+                  <span>{item.name}</span>
+                </span>
               ))}
             </div>
-          ))}
-        </div>
+          </div>
+        ))}
       </div>
     </div>
   </section>
@@ -285,33 +285,6 @@ const portfolioData = {
 
   <Footer />
 
-  <!-- Skill Modal -->
-  <div class="modal-overlay" id="skillModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-hidden="true">
-    <div class="modal" style="position: relative;">
-      <button type="button" class="modal-close" id="modalClose" aria-label="Close skill details" onclick="closeModal()">&times;</button>
-      <div class="modal-header">
-        <img alt="" class="modal-icon" id="modalIcon">
-        <div class="modal-title-group">
-          <h3 id="modalTitle"></h3>
-          <span id="modalLevel"></span>
-        </div>
-      </div>
-      <div class="modal-body">
-        <div class="modal-section">
-          <h4>Where I've Used It</h4>
-          <ul class="modal-list" id="modalExperience"></ul>
-        </div>
-        <div class="modal-section" id="modalProjectsSection">
-          <h4>Related Projects</h4>
-          <div class="modal-projects" id="modalProjects"></div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <script define:vars={{ portfolioData }}>
-  window.portfolioData = portfolioData;
-</script>
 <script is:inline src="/scripts.js"></script>
 </body>
 </html>
